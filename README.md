@@ -17,7 +17,19 @@
 
 The benchmark is designed to test whether video MLLMs can provide practical assistance beyond passive video understanding, including real-time reminders, environment-aware question answering, and interactive guidance for user goals.
 
+## Prompts
+
+The task instructions and VQA evaluation prompt used by VIABench are available in [`prompts`](prompts). The module also provides a standalone prompt builder:
+
+```python
+from prompts import VQA_JUDGE_PROMPT, build_task_prompt
+
+reminder_prompt = build_task_prompt("OA")
+vqa_prompt = build_task_prompt("VQA", question="What is in front of me?")
+```
+
 ## :fire: Updates
 
+- [x] **2026/08/13**: 🔥🔥🔥 Release the task prompts and VQA evaluation prompt used by **VIABench**.
 - [x] **2026/07/17**: 🔥🔥🔥 Release the paper of **[VIABench](https://arxiv.org/abs/2607.14660)**, a comprehensive video benchmark for evaluating MLLMs in visually impaired assistance scenarios.
 - [x] **2026/07/17**: 🔥🔥🔥 Release the **[VIABench dataset](https://huggingface.co/datasets/MCG-NJU/VIABench)**.
